@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rellotge Alarma - Disseny Original</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <div class="app">
+
+    
+    <!-- Targeta Principal: Rellotge i Alarma -->
+    <div class="card clock-card">
+      <div class="flip-row" id="flipRow">
+        <div class="flip-digit" id="h1">1</div>
+        <div class="flip-digit" id="h2">7</div>
+        <div class="colon"><span></span><span></span></div>
+        <div class="flip-digit" id="m1">4</div>
+        <div class="flip-digit" id="m2">2</div>
+        <div class="seconds">
+          <div class="sec" id="sec">42</div>
+          <div class="pm" id="ampm">PM</div>
+        </div>
+      </div>
+
+      <div class="date">
+        <h2 id="dateH2">Dissabte, 28 Novembre</h2>
+        <p id="weatherDesc">Terrassa · Vallès Occidental · 285 m · Carregant estat del cel...</p>
+      </div>
+
+      <div class="alarm-footer">
+        <div class="alarm-info" id="alarmLabel" title="Fes clic per canviar l'hora de l'alarma" style="cursor:pointer">
+          ◷ ALARMA PROGRAMADA <span id="alarmTimeText">06:45</span> <span id="alarmDot" style="color:#e9334a">•</span>
+        </div>
+        <div class="actions">
+          <button class="btn btn-stop" id="btnStop"><span>✕</span> ATURA</button>
+          <button class="btn" id="btnSnooze"><span>◷</span> POSPOSA 9'</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Columna Dreta: Temps, Ràdio, Calendari i Trànsit -->
+    <div class="right-col">
+      
+      <!-- Temps Real (Terrassa) -->
+      <div class="card weather-card">
+        <div class="label">TEMPS · TERRASSA <span>◎</span></div>
+        <div class="temp-row">
+          <div class="weather-icon" id="wIcon">☀</div>
+          <div>
+            <div class="temp" id="wTemp">--°</div>
+            <div class="temp-detail" id="wDetail">Màx --° · Mín --° · ◎ --%</div>
+          </div>
+          <div class="sensacio" id="wFeels">Sensació --°</div>
+        </div>
+        <div class="weather-hours">
+          <div class="wh"><span>08h</span><div class="deg" id="wh08">--</div></div>
+          <div class="wh"><span>12h</span><div class="deg" id="wh12">--</div></div>
+          <div class="wh"><span>18h</span><div class="deg" id="wh18">--</div></div>
+        </div>
+      </div>
+
+      <!-- Reproductor RAC1 -->
+      <div class="card rac1">
+        <div class="label" style="margin:0">
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="rac1-logo">RAC1</div>
+            <div>
+              <div class="rac1-title">Butlletí 3 minuts - RAC1<span class="badge">DIRECTE</span></div>
+              <div class="rac1-sub" id="rac1Sub">Avui - 07:00 h · 3'12"</div>
+            </div>
+          </div>
+        </div>
+        <div class="player">
+          <button class="play" id="play">▶</button>
+          <div style="flex:1">
+            <div class="bar">
+              <div class="bar-fill" id="barFill"></div>
+            </div>
+            <div class="time">
+              <span id="cur">00:42</span>
+              <span>03:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="titular">
+          Titulars: Govern anuncia mesures per sequera, tall a la C-58 per obres, i el Terrassa FC prepara derbi. Escolta el resum en 3 minuts.
+        </div>
+      </div>
+
+            <!-- Calendari / Tasques -->
+      <div class="card tasks">
+        <div class="label">
+          <span>AVUI · CALENDARI</span>
+          <span style="display:flex;gap:6px;align-items:center">
+            <span id="tasksCount" style="background:#1e1e20;padding:2px 8px;border-radius:99px">0 tasques</span>
+            <span id="btnAddTask" title="Afegir nova tasca" style="background:#1e1e20;color:#fff;padding:2px 8px;border-radius:99px;cursor:pointer">+</span>
+          </span>
+        </div>
+        <div id="tasksList"></div>
+      </div>
+
+
+      <!-- Trànsit TomTom Real -->
+      <div class="card transit">
+        <div class="label">
+          TRÀNSIT · FEINA 
+          <span id="trafficBadge" style="background:#143a2a;color:#5af0a0;padding:3px 8px;border-radius:99px">21 MIN · FLUID</span>
+        </div>
+        <div class="route">
+          <div>Ⓐ Casa - Sant Pere Nord <span style="font-size:10px;color:#666">Terrassa</span></div>
+          <div style="font-size:10px;color:#666">BV-1248 / C-58C</div>
+        </div>
+        <div class="inc" id="trafficInc">● Comprovant estat de la via...</div>
+        <div class="route" style="margin-top:8px">
+          <div>Ⓑ Feina - Sant Quirze del Vallès <span id="trafficDist" style="font-size:10px;color:#666">15 km</span></div>
+        </div>
+        <div id="trafficSummary" style="font-size:10px;color:#666;margin-top:10px">
+          ↗ Calculant hora de sortida recomanada...
+        </div>
+      </div>
+
+    </div>
+
+        <!-- Records / Google Photos -->
+    <div class="card" style="grid-column:1">
+      <div class="label">
+        <span>RECORDS · GOOGLE PHOTOS</span>
+        <span class="photo-nav">
+          <span id="prevPhoto" style="cursor:pointer;padding:0 6px">&lt;</span>
+          <span id="nextPhoto" style="cursor:pointer;padding:0 6px">&gt;</span>
+        </span>
+      </div>
+      <div class="photos" id="photosContainer">
+        <div class="photo" id="photo1">
+          <div class="cap" id="cap1">Carregant records...<small>Google Drive</small></div>
+        </div>
+        <div class="photo" id="photo2">
+          <div class="cap" id="cap2">Carregant records...<small>Google Drive</small></div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
