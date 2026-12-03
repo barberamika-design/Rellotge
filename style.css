@@ -522,3 +522,23 @@ body {
   border-radius: 8px;
   margin-top: 8px;
 }
+/* Adaptació proporcional exacta per a Redmi Pad SE (1920x1200 en horitzontal) */
+@media (orientation: landscape) and (max-width: 1400px) {
+  html,
+  body {
+    height: 100dvh !important;
+    width: 100vw !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .app {
+    zoom: 0.78;
+    width: 100% !important;
+    max-width: 1550px !important;
+  }
+}
